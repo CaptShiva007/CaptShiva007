@@ -6,7 +6,7 @@ Security enthusiast on both sides of the fence: red team, blue team, and everyth
 
 <p align="left">
   <a href="https://captshiva007.github.io"><img src="https://img.shields.io/badge/website-captshiva007.github.io-E591F7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
-  <a href="https://app.hackthebox.com/profile/335227"><img src="https://img.shields.io/badge/Hack%20The%20Box-111927?style=for-the-badge&logo=hackthebox&logoColor=9FEF00" alt="Hack The Box" /></a>
+  <a href="https://app.hackthebox.com/users/335227"><img src="https://img.shields.io/badge/Hack%20The%20Box-111927?style=for-the-badge&logo=hackthebox&logoColor=9FEF00" alt="Hack The Box" /></a>
   <a href="https://tryhackme.com/p/shivahacker007"><img src="https://img.shields.io/badge/TryHackMe-212C42?style=for-the-badge&logo=tryhackme&logoColor=white" alt="TryHackMe" /></a>
   <a href="mailto:shivasepicjourney@gmail.com"><img src="https://img.shields.io/badge/email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
