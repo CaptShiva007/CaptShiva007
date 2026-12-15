@@ -1,0 +1,88 @@
+{
+  "username": "CaptShiva007",
+  "name": "SHIVA",
+  "role": "MDR / DFIR analyst · red team, blue team, in between",
+  "location": "Bangalore, India",
+  "alias": "C0NQU15T4D0R",
+
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": null
+  },
+
+  "about": [
+    { "message": "feat: build my own tools to make life easier", "date": "today" },
+    { "message": "feat: write Sigma rules + threat monitoring tooling", "date": "this week" },
+    { "message": "learn: cloud, ICS/SCADA security, red + blue teaming", "date": "this month" },
+    { "message": "ship: NEON//VOID, a cyberpunk Hyprland rice", "date": "last month" },
+    { "message": "init: first job in security", "date": "2025" }
+  ],
+
+  "stack": [
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Arch Linux", "icon": "archlinux" },
+    { "name": "Windows", "icon": "file:windows10.svg" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "PowerShell", "icon": "file:powershell.svg" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Rust", "icon": "rust" },
+    { "name": "Azure", "icon": "file:microsoftazure.svg" },
+    { "name": "AWS", "icon": "line:cloud" },
+    { "name": "Sigma", "icon": "line:shield" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Wireshark", "icon": "wireshark" },
+    { "name": "Burp Suite", "icon": "burpsuite" },
+    { "name": "Hyprland", "icon": "hyprland" },
+    { "name": "Hack The Box", "icon": "hackthebox" },
+    { "name": "TryHackMe", "icon": "tryhackme" }
+  ],
+
+  "projects": [
+    {
+      "repo": "neon-void-hyprland",
+      "url": "https://github.com/CaptShiva007/neon-void-hyprland",
+      "description": "NEON//VOID: cyberpunk Hyprland rice for BlackArch, with a Quickshell deck, shader wallpapers and a HUD lock screen.",
+      "language": "QML",
+      "tags": ["hyprland", "blackarch", "rice"]
+    },
+    {
+      "repo": "Sigma_Rules",
+      "url": "https://github.com/CaptShiva007/Sigma_Rules",
+      "description": "Sigma detection rules for spotting attacker behaviour in logs.",
+      "language": "YAML",
+      "tags": ["sigma", "detection", "blue-team"]
+    },
+    {
+      "repo": "threat_monitor",
+      "url": "https://github.com/CaptShiva007/threat_monitor",
+      "description": "Threat monitoring tooling to watch for suspicious activity.",
+      "language": "Python",
+      "tags": ["monitoring", "blue-team", "tooling"]
+    },
+    {
+      "repo": "Portfolio",
+      "url": "https://github.com/CaptShiva007/Portfolio",
+      "description": "My portfolio site, built in Rust.",
+      "language": "Rust",
+      "tags": ["rust", "web", "portfolio"]
+    }
+  ],
+
+  "links": [
+    { "label": "Website", "url": "https://captshiva007.github.io", "icon": "line:globe" },
+    { "label": "Hack The Box", "url": "https://app.hackthebox.com/users/335227", "icon": "hackthebox" },
+    { "label": "TryHackMe", "url": "https://tryhackme.com/p/shivahacker007", "icon": "tryhackme" },
+    { "label": "Email", "url": "mailto:shivasepicjourney@gmail.com", "icon": "gmail" }
+  ],
+
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "sub": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "sub": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
