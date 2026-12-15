@@ -4,85 +4,152 @@
   "role": "MDR / DFIR analyst · red team, blue team, in between",
   "location": "Bangalore, India",
   "alias": "C0NQU15T4D0R",
-
   "avatar": {
-    "file": "avatar.jpg",
+    "file": "avatar.png",
+    "mask": "circle",
+    "grid": 96,
+    "gamma": 1.3,
+    "invertLight": false,
     "crop": null
   },
-
   "about": [
-    { "message": "feat: build my own tools to make life easier", "date": "today" },
-    { "message": "feat: write Sigma rules + threat monitoring tooling", "date": "this week" },
-    { "message": "learn: cloud, ICS/SCADA security, red + blue teaming", "date": "this month" },
-    { "message": "ship: NEON//VOID, a cyberpunk Hyprland rice", "date": "last month" },
-    { "message": "init: first job in security", "date": "2025" }
+    {
+      "message": "feat: build my own tools to make life easier",
+      "date": "today"
+    },
+    {
+      "message": "feat: write Sigma rules + threat monitoring tooling",
+      "date": "this week"
+    },
+    {
+      "message": "learn: cloud, ICS/SCADA security, red + blue teaming",
+      "date": "this month"
+    }
   ],
-
   "stack": [
-    { "name": "Linux", "icon": "linux" },
-    { "name": "Arch Linux", "icon": "archlinux" },
-    { "name": "Windows", "icon": "file:windows10.svg" },
-    { "name": "Bash", "icon": "gnubash" },
-    { "name": "PowerShell", "icon": "file:powershell.svg" },
-    { "name": "Python", "icon": "python" },
-    { "name": "Rust", "icon": "rust" },
-    { "name": "Azure", "icon": "file:microsoftazure.svg" },
-    { "name": "AWS", "icon": "line:cloud" },
-    { "name": "Sigma", "icon": "line:shield" },
-    { "name": "Git", "icon": "git" },
-    { "name": "Wireshark", "icon": "wireshark" },
-    { "name": "Burp Suite", "icon": "burpsuite" },
-    { "name": "Hyprland", "icon": "hyprland" },
-    { "name": "Hack The Box", "icon": "hackthebox" },
-    { "name": "TryHackMe", "icon": "tryhackme" }
+    {
+      "name": "Linux",
+      "icon": "linux"
+    },
+    {
+      "name": "Windows",
+      "icon": "file:windows10.svg"
+    },
+    {
+      "name": "Bash",
+      "icon": "gnubash"
+    },
+    {
+      "name": "PowerShell",
+      "icon": "file:powershell.svg"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Rust",
+      "icon": "rust"
+    },
+    {
+      "name": "Azure",
+      "icon": "file:microsoftazure.svg"
+    }
   ],
-
   "projects": [
     {
-      "repo": "neon-void-hyprland",
-      "url": "https://github.com/CaptShiva007/neon-void-hyprland",
-      "description": "NEON//VOID: cyberpunk Hyprland rice for BlackArch, with a Quickshell deck, shader wallpapers and a HUD lock screen.",
-      "language": "QML",
-      "tags": ["hyprland", "blackarch", "rice"]
+      "repo": "HTB_CTFs",
+      "url": "https://github.com/CaptShiva007/HTB_CTFs",
+      "description": "My Hack The Box CTF work.",
+      "language": null,
+      "tags": [
+        "htb",
+        "ctf",
+        "red-team"
+      ]
     },
     {
       "repo": "Sigma_Rules",
       "url": "https://github.com/CaptShiva007/Sigma_Rules",
       "description": "Sigma detection rules for spotting attacker behaviour in logs.",
       "language": "YAML",
-      "tags": ["sigma", "detection", "blue-team"]
+      "tags": [
+        "sigma",
+        "detection",
+        "blue-team"
+      ]
     },
     {
       "repo": "threat_monitor",
       "url": "https://github.com/CaptShiva007/threat_monitor",
       "description": "Threat monitoring tooling to watch for suspicious activity.",
       "language": "Python",
-      "tags": ["monitoring", "blue-team", "tooling"]
+      "tags": [
+        "monitoring",
+        "blue-team",
+        "tooling"
+      ]
     },
     {
       "repo": "Portfolio",
       "url": "https://github.com/CaptShiva007/Portfolio",
       "description": "My portfolio site, built in Rust.",
       "language": "Rust",
-      "tags": ["rust", "web", "portfolio"]
+      "tags": [
+        "rust",
+        "web",
+        "portfolio"
+      ]
     }
   ],
-
   "links": [
-    { "label": "Website", "url": "https://captshiva007.github.io", "icon": "line:globe" },
-    { "label": "Hack The Box", "url": "https://app.hackthebox.com/users/335227", "icon": "hackthebox" },
-    { "label": "TryHackMe", "url": "https://tryhackme.com/p/shivahacker007", "icon": "tryhackme" },
-    { "label": "Email", "url": "mailto:shivasepicjourney@gmail.com", "icon": "gmail" }
+    {
+      "label": "Website",
+      "url": "https://captshiva007.github.io",
+      "icon": "line:globe"
+    },
+    {
+      "label": "Hack The Box",
+      "url": "https://app.hackthebox.com/users/335227",
+      "icon": "hackthebox"
+    },
+    {
+      "label": "TryHackMe",
+      "url": "https://tryhackme.com/p/shivahacker007",
+      "icon": "tryhackme"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:shivasepicjourney@gmail.com",
+      "icon": "gmail"
+    }
   ],
-
   "colors": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "sub": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "sub": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "sub": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "sub": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
     }
   }
 }

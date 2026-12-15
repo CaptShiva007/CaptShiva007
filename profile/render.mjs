@@ -198,18 +198,18 @@ const GLYPHS = {
 
 // ---------------------------------------------------------------- avatar
 async function loadAvatar() {
-  const file = path.join(ROOT, cfg.avatar?.file ?? 'avatar.jpg');
-  if (!existsSync(file)) return null;
-  const N = 80;
+  const file = AVATAR_FILE;
+  if (!file || !existsSync(file)) return null;
+  const G = cfg.avatar?.grid ?? 40; const N = G * 2;
   const src = await sharp(file).rotate().toBuffer();
   const meta = await sharp(src).metadata();
   let img = sharp(src);
   const crop = cfg.avatar?.crop; // { "x": 0.2, "y": 0.05, "size": 0.6 } as fractions of the photo
   if (crop) {
     const side = Math.round(Math.min(meta.width, meta.height) * crop.size);
-    img = img.extract({ left: Math.round(meta.width * crop.x), top: Math.round(meta.height * crop.y), width: side, height: side }).resize(N, N);
+    img = sharp(await img.extract({ left: Math.round(meta.width * crop.x), top: Math.round(meta.height * crop.y), width: side, height: side }).blur(1.2).toBuffer()).resize(N, N);
   } else {
-    img = img.resize(N, N, { fit: 'cover', position: sharp.strategy.attention });
+    img = sharp(await img.blur(0.8).toBuffer()).resize(N, N, { fit: 'cover', position: sharp.strategy.attention });
   }
   const { data: px } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const at = (x, y) => { const i = (y * N + x) * 3; return [px[i], px[i + 1], px[i + 2]]; };
@@ -220,14 +220,18 @@ async function loadAvatar() {
   const close = (p) => Math.hypot(p[0] - med[0], p[1] - med[1], p[2] - med[2]) < 42;
   const bg = new Uint8Array(N * N);
   const stack = [];
-  for (let i = 0; i < N; i++) stack.push([i, 0], [0, i], [N - 1, i]);
+  if (cfg.avatar?.mask === 'circle') {
+    // round badge/logo: everything outside the circle is background
+    const r = (N / 2) * (cfg.avatar.maskScale ?? 0.98);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (Math.hypot(x + 0.5 - N / 2, y + 0.5 - N / 2) > r) bg[y * N + x] = 1;
+  } else for (let i = 0; i < N; i++) stack.push([i, 0], [0, i], [N - 1, i]);
   while (stack.length) {
     const [x, y] = stack.pop();
     if (x < 0 || y < 0 || x >= N || y >= N || bg[y * N + x] || !close(at(x, y))) continue;
     bg[y * N + x] = 1;
     stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
   }
-  const G = 40; const cells = [];
+  const cells = [];
   for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
     let nb = 0, L = 0, n = 0;
     for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
@@ -238,22 +242,32 @@ async function loadAvatar() {
   }
   const vals = cells.filter((v) => v != null).sort((a, b) => a - b);
   const lo = vals[Math.floor(vals.length * 0.03)] ?? 0, hi = vals[Math.floor(vals.length * 0.97)] ?? 1;
-  return cells.map((v) => v == null ? null : Math.min(1, Math.max(0, (v - lo) / (hi - lo || 1))));
+  const gamma = cfg.avatar?.gamma ?? 1;
+  return cells.map((v) => v == null ? null : Math.min(1, Math.max(0, (v - lo) / (hi - lo || 1))) ** gamma);
 }
-function placeholderAvatar() {
-  // head and shoulders, shaded, so the header still reads as a portrait
-  const cells = [];
-  for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
-    const dh = Math.hypot((x - 19.5) / 8.5, (y - 15) / 10);
-    const ds = Math.hypot((x - 19.5) / 17, (y - 42) / 12);
-    if (dh < 1) cells.push(0.75 - dh * 0.45 + ((x + y) % 2) * 0.03);
-    else if (ds < 1 && y > 27) cells.push(0.35 - ds * 0.2);
-    else cells.push(null);
+function emblem() {
+  // original pixel emblem: a shield with a terminal prompt, used when there is no photo
+  const cells = Array(1600).fill(null);
+  const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < 40 && y < 40) cells[y * 40 + x] = v; };
+  const half = (y) => y < 4 ? -1 : y <= 21 ? 15.5 : 15.5 * Math.sqrt(Math.max(0, 1 - ((y - 21) / 16) ** 2));
+  for (let y = 3; y < 38; y++) {
+    const hw = half(y) - (y === 4 ? Math.abs(0) : 0);
+    for (let x = 0; x < 40; x++) {
+      const dx = Math.abs(x - 19.5);
+      if (dx > hw) continue;
+      const edge = hw - dx < 2 || y < 6 || half(y + 2) < dx;
+      set(x, y, edge ? 0.92 : (y < 20 ? 0.42 : 0.3));
+    }
   }
+  const gt = ['10000', '01000', '00100', '00010', '00100', '01000', '10000'];
+  gt.forEach((row, ry) => [...row].forEach((b, rx) => { if (b === '1') for (let a = 0; a < 2; a++) for (let c = 0; c < 2; c++) set(9 + rx * 2 + a, 11 + ry * 2 + c, 1); }));
+  for (let x = 21; x < 30; x++) for (let y = 23; y < 25; y++) set(x, y, 1);
   return cells;
 }
-const avatarCells = (await loadAvatar()) ?? placeholderAvatar();
-const HAVE_PHOTO = existsSync(path.join(ROOT, cfg.avatar?.file ?? 'avatar.jpg'));
+const AVATAR_FILE = cfg.avatar?.file ? path.join(ROOT, cfg.avatar.file) : null;
+const HAVE_PHOTO = !!AVATAR_FILE && existsSync(AVATAR_FILE);
+const avatarCells = (HAVE_PHOTO ? await loadAvatar() : null) ?? emblem();
+const AG = Math.round(Math.sqrt(avatarCells.length));
 
 // ---------------------------------------------------------------- 1. header
 function cardHeader(mode) {
@@ -262,21 +276,20 @@ function cardHeader(mode) {
   const top = mix(S[4], c.text, 0.45);
   const ramp = [S[0], S[1], mix(S[1], S[2], 0.5), S[2], S[3], S[4], top]; // 7 shades
   // avatar: 40x40 squares in a 340px box
-  const ax = 40, ay = 40, cell = 8.5, s = 6.4;
+  const box = 372, ax = 30, ay = (420 - box) / 2, cell = box / AG, s = cell * 0.74;
   k.anim('av', { hidden: 'opacity:0;transform:scale(.3)', shown: 'opacity:1;transform:scale(1)', inA: 0.1, inB: 0.5 });
   const byDiag = new Map();
   avatarCells.forEach((v, i) => {
-    const x = i % 40, y = Math.floor(i / 40);
-    const shade = v == null ? 0 : 1 + Math.round((mode === 'light' ? 1 - v : v) * 5);
+    const x = i % AG, y = Math.floor(i / AG);
+    const shade = v == null ? 0 : 1 + Math.round((mode === 'light' && HAVE_PHOTO && cfg.avatar?.invertLight !== false ? 1 - v : v) * 5);
     const g = byDiag.get(x + y) ?? new Map(); byDiag.set(x + y, g);
     g.set(shade, (g.get(shade) ?? '') + sq(ax + x * cell + 1, ay + y * cell + 1, s));
   });
   for (const [dg, g] of [...byDiag].sort((a, b) => a[0] - b[0])) {
-    k.add(`<g class="av" style="${D((dg / 78) * 1.8)}">`);
-    for (const [shade, d] of g) k.add(`<path d="${d}" fill="${ramp[shade]}" stroke="${ramp[shade]}" stroke-width="1.6" stroke-linejoin="round"/>`);
+    k.add(`<g class="av" style="${D((dg / (2 * AG - 2)) * 1.8)}">`);
+    for (const [shade, d] of g) k.add(`<path d="${d}" fill="${ramp[shade]}" stroke="${ramp[shade]}" stroke-width="${r2(cell * 0.19)}" stroke-linejoin="round"/>`);
     k.add('</g>');
   }
-  if (!HAVE_PHOTO) k.add(k.text(ax + 170, ay + 362, 'add profile/avatar.jpg', { size: 12, fill: c.sub, anchor: 'middle' }));
 
   // name: a contribution graph that turns into letters
   const name = String(cfg.name).toUpperCase().slice(0, 8);
@@ -665,4 +678,4 @@ h2{margin:0 0 6px;font-size:13px;color:#888}</style>
 await fs.mkdir(path.join(ROOT, 'preview'), { recursive: true });
 await fs.writeFile(path.join(ROOT, 'preview', 'index.html'), preview);
 
-console.log(`Rendered ${written.length} cards${SAMPLE ? ' with SAMPLE data (no profile/data/github.json)' : ''}${HAVE_PHOTO ? '' : ', placeholder avatar (add profile/avatar.jpg)'}.`);
+console.log(`Rendered ${written.length} cards${SAMPLE ? ' with SAMPLE data (no profile/data/github.json)' : ''}${HAVE_PHOTO ? '' : ', pixel emblem instead of a photo'}.`);
